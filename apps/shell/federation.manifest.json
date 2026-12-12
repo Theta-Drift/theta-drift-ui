@@ -1,0 +1,4 @@
+{
+  "stories": "http://localhost:4201/remoteEntry.json",
+  "articles": "http://localhost:4202/remoteEntry.json"
+}

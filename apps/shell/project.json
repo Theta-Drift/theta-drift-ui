@@ -8,6 +8,7 @@
   "targets": {
     "build": {
       "executor": "@angular-architects/native-federation:build",
+      "defaultConfiguration": "production",
       "options": {
         "cacheExternalArtifacts": true,
         "tsConfig": "apps/shell/tsconfig.federation.json"
@@ -20,8 +21,7 @@
           "target": "shell:esbuild:development",
           "dev": true
         }
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "serve": {
       "executor": "@angular-architects/native-federation:build",
@@ -64,8 +64,12 @@
         "inlineStyleLanguage": "scss",
         "assets": [
           {
-            "glob": "**/*",
-            "input": "apps/shell/public"
+            "glob": "favicon.ico",
+            "input": "apps/shell"
+          },
+          {
+            "glob": "federation.manifest.json",
+            "input": "apps/shell"
           }
         ],
         "styles": [
@@ -105,6 +109,9 @@
       },
       "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
+      "options": {
+        "port": 4200
+      },
       "configurations": {
         "production": {
           "buildTarget": "shell:esbuild:production"
@@ -112,9 +119,6 @@
         "development": {
           "buildTarget": "shell:esbuild:development"
         }
-      },
-      "options": {
-        "port": 4200
       }
     }
   }

@@ -4,8 +4,11 @@
   "license": "MIT",
   "scripts": {
     "nx": "nx",
-    "start": "nx serve shell",
-    "build": "nx build shell",
+    "start": "nx run-many -t serve --projects=shell,stories,articles",
+    "start:shell": "nx serve shell",
+    "start:stories": "nx serve stories",
+    "start:articles": "nx serve articles",
+    "build": "nx run-many -t build",
     "serve:static": "nx serve-static shell",
     "lint": "nx run-many -t lint",
     "test": "nx run-many -t test",
@@ -21,8 +24,8 @@
     "@angular/router": "~22.2.0",
     "@ngrx/operators": "^22.0.1",
     "@ngrx/signals": "^22.0.1",
-    "rxjs": "~7.8.0",
-    "es-module-shims": "^2.8.0"
+    "es-module-shims": "^2.8.0",
+    "rxjs": "~7.8.0"
   },
   "devDependencies": {
     "@angular-architects/native-federation": "~22.2.5",
@@ -43,19 +46,25 @@
     "@nx/workspace": "24.1.1",
     "@playwright/test": "^1.37.0",
     "@schematics/angular": "~22.2.0",
+    "@softarc/native-federation-orchestrator": "^4.10.0",
     "@swc/helpers": "~0.5.18",
     "@types/node": "^22.0.0",
     "@typescript-eslint/utils": "^8.58.0",
     "angular-eslint": "^22.5.0",
+    "autoprefixer": "^10.4.0",
     "eslint": "^10.0.0",
     "eslint-config-prettier": "^10.0.0",
     "eslint-plugin-playwright": "^1.6.2",
+    "jsdom": "^27.1.0",
+    "jsonc-eslint-parser": "^2.1.0",
+    "ng-packagr": "~22.2.0",
     "nx": "24.1.1",
+    "postcss": "^8.4.5",
     "prettier": "~3.6.2",
     "tslib": "^2.3.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.58.0",
-    "@softarc/native-federation-orchestrator": "^4.10.0"
+    "vitest": "^4.0.8"
   },
   "packageManager": "pnpm@10.32.1"
 }
