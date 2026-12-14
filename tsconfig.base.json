@@ -15,7 +15,13 @@
     "skipDefaultLibCheck": true,
     "strict": false,
     "paths": {
-      "@theta-drift-ui/navigation": ["./libs/navigation/src/index.ts"]
+      "@theta-drift-ui/config": ["./libs/config/src/index.ts"],
+      "@theta-drift-ui/helpers": ["./libs/helpers/src/index.ts"],
+      "@theta-drift-ui/logo": ["./libs/logo/src/index.ts"],
+      "@theta-drift-ui/models": ["./libs/models/src/index.ts"],
+      "@theta-drift-ui/navigation": ["./libs/navigation/src/index.ts"],
+      "@theta-drift-ui/pipes": ["./libs/pipes/src/index.ts"],
+      "@theta-drift-ui/rating-card": ["./libs/rating-card/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

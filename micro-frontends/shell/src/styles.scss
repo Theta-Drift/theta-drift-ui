@@ -1,0 +1,63 @@
+@font-face {
+  font-family: 'Figtree';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/figtree-latin.woff2') format('woff2');
+}
+
+:root {
+  --color-bg: #0e1114;
+  --color-surface: #171b20;
+  --color-text: #e9edf2;
+  --color-divider: color-mix(in srgb, #e9edf2 15%, transparent);
+  --color-muted: color-mix(in srgb, #e9edf2 62%, transparent);
+  --color-accent-300: #b5d9fd;
+  --color-accent-400: #94bce3;
+  --color-accent-500: #749dc4;
+  --color-accent-700: #416180;
+  --color-pos: #3fbf7f;
+  --color-neg: #ef4a52;
+  --font-body: 'Figtree', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--color-accent-300);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+button {
+  font-family: inherit;
+}
+
+.page {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 20px 22px 80px;
+}
+
+.kicker {
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}

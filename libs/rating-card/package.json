@@ -1,0 +1,10 @@
+{
+  "name": "@theta-drift-ui/rating-card",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/core": "^22.2.0",
+    "@theta-drift-ui/models": "0.0.1"
+  },
+  "sideEffects": false,
+  "private": true
+}

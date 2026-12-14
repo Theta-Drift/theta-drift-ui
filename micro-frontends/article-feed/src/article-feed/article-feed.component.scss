@@ -1,0 +1,19 @@
+.state {
+  padding: 56px 0;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.state-title {
+  font-size: 18px;
+  color: var(--color-text);
+  margin-bottom: 12px;
+}
+
+.reset {
+  padding: 7px 12px;
+  background: var(--color-accent-700);
+  border: 0;
+  color: #eef6ff;
+  cursor: pointer;
+}

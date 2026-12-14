@@ -1,0 +1,130 @@
+:host {
+  display: block;
+}
+
+.card {
+  --rating-accent: var(--color-pos);
+
+  width: 236px;
+  border: 1px solid var(--color-divider);
+  border-left: 2px solid transparent;
+
+  &.negative {
+    --rating-accent: var(--color-neg);
+  }
+
+  &.highlighted {
+    border-left-color: var(--rating-accent);
+    background: color-mix(in srgb, var(--rating-accent) 8%, transparent);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px 0;
+}
+
+.ticker {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+}
+
+.sentiment {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.gauge {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+
+  .negative & {
+    align-items: flex-start;
+  }
+}
+
+.bar {
+  width: 4px;
+  background: color-mix(in srgb, #e9edf2 16%, transparent);
+
+  &.on {
+    background: var(--rating-accent);
+  }
+}
+
+.labels {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 11.5px;
+  line-height: 1;
+  color: var(--color-muted);
+}
+
+.word {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--rating-accent);
+}
+
+.confidence {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.meter {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.ticks {
+  display: flex;
+  gap: 2px;
+}
+
+.tick {
+  width: 4px;
+  height: 9px;
+  background: color-mix(in srgb, #e7eaed 13%, transparent);
+
+  &.on {
+    background: color-mix(in srgb, #94bce3 78%, transparent);
+  }
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  line-height: 1;
+  color: var(--color-muted);
+}

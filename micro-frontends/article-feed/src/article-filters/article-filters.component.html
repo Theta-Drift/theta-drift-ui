@@ -1,0 +1,88 @@
+<div class="filters">
+  <label class="field grow">
+    <span class="kicker">Search</span>
+    <input
+      type="search"
+      class="input"
+      placeholder="headline, ticker, source…"
+      [value]="searchQuery()"
+      (input)="onSearchInput($event)"
+    />
+  </label>
+
+  <div class="field" role="group" aria-labelledby="direction-filter-label">
+    <span id="direction-filter-label" class="kicker">Direction</span>
+    <div class="seg">
+      @for (option of directions; track option.value) {
+        <button
+          type="button"
+          [class.active]="direction() === option.value"
+          [attr.aria-pressed]="direction() === option.value"
+          (click)="directionChange.emit(option.value)"
+        >
+          {{ option.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="field" role="group" aria-labelledby="confidence-filter-label">
+    <span id="confidence-filter-label" class="kicker">Min confidence</span>
+    <div class="seg">
+      @for (option of confidences; track option.value) {
+        <button
+          type="button"
+          [class.active]="minConfidence() === option.value"
+          [attr.aria-pressed]="minConfidence() === option.value"
+          (click)="minConfidenceChange.emit(option.value)"
+        >
+          {{ option.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div #tickerDropdown class="field ticker-field">
+    <span id="ticker-filter-label" class="kicker">Ticker</span>
+    <button
+      type="button"
+      class="input ticker-button"
+      aria-labelledby="ticker-filter-label"
+      aria-haspopup="listbox"
+      [attr.aria-expanded]="tickerMenuOpen()"
+      (click)="toggleTickerMenu()"
+    >
+      {{ tickerButtonLabel() }}
+    </button>
+
+    @if (tickerMenuOpen()) {
+      <div
+        class="ticker-list"
+        role="listbox"
+        aria-multiselectable="true"
+        aria-labelledby="ticker-filter-label"
+      >
+        @for (ticker of availableTickers(); track ticker) {
+          <button
+            type="button"
+            role="option"
+            [attr.aria-selected]="selectedTickers().includes(ticker)"
+            (click)="tickerToggle.emit(ticker)"
+          >
+            <span
+              class="box"
+              [class.checked]="selectedTickers().includes(ticker)"
+              aria-hidden="true"
+            ></span>
+            {{ ticker }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  @let count = resultCount();
+  <div class="count kicker">
+    {{ count }} {{ count === 1 ? 'article' : 'articles' }}
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<section class="page" aria-label="Articles">
+  <app-article-filters
+    [searchQuery]="store.searchQuery()"
+    [direction]="store.direction()"
+    [minConfidence]="store.minConfidence()"
+    [selectedTickers]="store.selectedTickers()"
+    [availableTickers]="store.availableTickers()"
+    [resultCount]="store.filteredArticles().length"
+    (searchQueryChange)="store.setSearchQuery($event)"
+    (directionChange)="store.setDirection($event)"
+    (minConfidenceChange)="store.setMinConfidence($event)"
+    (tickerToggle)="store.toggleTicker($event)"
+  />
+
+  @if (store.loading()) {
+    <div class="state" role="status">Loading…</div>
+  } @else if (store.error(); as errorMessage) {
+    <div class="state" role="alert">{{ errorMessage }}</div>
+  } @else if (store.filteredArticles().length === 0) {
+    <div class="state">
+      <div class="state-title">
+        {{
+          store.hasActiveFilters()
+            ? 'Nothing matches these filters'
+            : 'No articles yet'
+        }}
+      </div>
+      @if (store.hasActiveFilters()) {
+        <button type="button" class="reset" (click)="store.resetFilters()">
+          Clear filters
+        </button>
+      }
+    </div>
+  } @else {
+    @for (article of store.filteredArticles(); track article.id) {
+      <app-article-row [article]="article" />
+    }
+  }
+</section>

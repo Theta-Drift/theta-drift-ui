@@ -1,0 +1,46 @@
+<article class="page">
+  <a class="back" routerLink="/articles">← Articles</a>
+
+  @if (store.loading()) {
+    <div class="state" role="status">Loading…</div>
+  } @else if (store.article(); as item) {
+    <div class="meta kicker">
+      <span>{{ item.pubDate | date: 'HH:mm' }} · {{ item.pubDate | date: 'd MMM y' }}</span>
+      @if (item.link | sourceDomain; as domain) {
+        <span>{{ domain }}</span>
+      }
+      <span>
+        {{ item.ratings.length }}
+        {{ item.ratings.length === 1 ? 'asset' : 'assets' }}
+      </span>
+    </div>
+
+    <h1>{{ item.title }}</h1>
+
+    <section class="summary" aria-labelledby="article-summary-heading">
+      <h2 id="article-summary-heading" class="summary-kicker">Summary</h2>
+      <p>{{ item.description }}</p>
+      @if (item.link) {
+        <a [href]="item.link" target="_blank" rel="noopener noreferrer">
+          Read the original
+        </a>
+      }
+    </section>
+
+    <div class="impact-head">
+      <h2>Expected impact</h2>
+      <span class="kicker">graded impact · not a price forecast</span>
+    </div>
+
+    @for (rating of item.ratings; track rating.identifier) {
+      <div class="impact">
+        <lib-rating-card [rating]="rating" />
+        <p>{{ rating.explanation }}</p>
+      </div>
+    }
+  } @else {
+    <div class="state" role="alert">
+      {{ store.error() ?? 'Could not load this article.' }}
+    </div>
+  }
+</article>

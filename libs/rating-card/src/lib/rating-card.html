@@ -1,0 +1,42 @@
+@let r = rating();
+
+<div
+  class="card"
+  [class.negative]="isNegative()"
+  [class.highlighted]="highlighted()"
+>
+  <div class="head">
+    <span class="ticker">{{ r.ticker }}</span>
+    <span class="name">{{ r.name }}</span>
+  </div>
+
+  <div class="body">
+    <div class="sentiment">
+      <div class="gauge" aria-hidden="true">
+        @for (height of barHeights; track height) {
+          <span
+            class="bar"
+            [class.on]="$index < activeBars()"
+            [style.height.px]="$index < activeBars() ? height : 2"
+          ></span>
+        }
+      </div>
+      <div class="labels">
+        <span class="label">sentiment</span>
+        <span class="word">{{ sentimentLabel() }}</span>
+      </div>
+    </div>
+
+    <div class="confidence">
+      <div class="meter">
+        <div class="ticks" aria-hidden="true">
+          @for (tick of ticks; track tick) {
+            <span class="tick" [class.on]="tick <= activeTicks()"></span>
+          }
+        </div>
+        <span class="value">{{ r.confidence }}%</span>
+      </div>
+      <span class="label">confidence</span>
+    </div>
+  </div>
+</div>

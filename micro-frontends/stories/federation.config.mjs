@@ -6,13 +6,13 @@ export default withNativeFederation({
 
 
   exposes: {
-    './Routes': './micro-frontends/stories/src/app/app.routes.ts',
+    './Routes': './micro-frontends/stories/src/app.routes.ts',
   },
 
   //shareScope: autoShareScope({level: 'minor'}),
 
   shared: fromPackageJson({ singleton: true, strictVersion: true, requiredVersion: 'auto', build: 'package' })
-    .patch(['@angular/*'], {includeSecondaries: { keepAll: true } } ),
+    .patch(['@angular/*', '@ngrx/*'], {includeSecondaries: { keepAll: true } } ),
 
   //sharedMappings: mappingsFromWorkspace({ singleton: true }).filter(['@my-org/*']).get(),
 
