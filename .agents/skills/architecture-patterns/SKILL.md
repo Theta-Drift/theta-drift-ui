@@ -8,7 +8,8 @@ description: Architecture, state management, HTTP client, library organization, 
 ## Micro-frontend granularity & routing
 
 - Keep each distinct page in its own micro-frontend rather than bundling multiple pages into one remote.
-- When adding or renaming a remote, update `micro-frontends/shell/federation.manifest.json`, `micro-frontends/shell/src/app.routes.ts`, and the `start` / `start:<mfe>` scripts in root `package.json`.
+- When adding or renaming a remote, update `micro-frontends/shell/federation.manifest.json` and `micro-frontends/shell/src/app.routes.ts`. Do not add per-MFE `start:<mfe>` scripts in `package.json` (keep only `start` with `--parallel` and `start:shell`).
+- Use root-relative paths (`'/federation.manifest.json'` and `'/remoteEntry.json'`) in `src/main.ts` `initFederation(...)` so deep-linked routes reload cleanly.
 - Enable `withComponentInputBinding()` on `provideRouter(...)` so route parameters bind directly to component `input()` signals.
 - Remotes inherit global styles via `@use '../../shell/src/styles.scss';` in their `src/styles.scss`.
 
