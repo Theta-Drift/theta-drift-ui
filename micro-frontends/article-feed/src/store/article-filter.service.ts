@@ -1,5 +1,4 @@
 import { Service } from '@angular/core';
-import { parseSourceDomain } from '@theta-drift-ui/helpers';
 import type { Article, Asset } from '@theta-drift-ui/models';
 import type { ArticleFeedState } from './article-feed.state';
 
@@ -12,9 +11,7 @@ export type FilterCriteria = Pick<
 export class ArticleFilterService {
   extractTickers(articles: readonly Article[]): string[] {
     const tickers = articles.flatMap((article) =>
-      article.ratings
-        .map((rating) => rating.ticker)
-        .filter((ticker): ticker is string => Boolean(ticker)),
+      article.ratings.map((rating) => rating.ticker),
     );
     return [...new Set(tickers)].sort();
   }
@@ -30,8 +27,7 @@ export class ArticleFilterService {
       (filters.direction !== 'positive' || rating.score > 0) &&
       (filters.direction !== 'negative' || rating.score < 0) &&
       (filters.selectedTickers.length === 0 ||
-        (rating.ticker !== null &&
-          filters.selectedTickers.includes(rating.ticker)));
+        filters.selectedTickers.includes(rating.ticker));
 
     return articles.flatMap((article) => {
       const ratings = article.ratings.filter(matchesRating);
@@ -40,11 +36,9 @@ export class ArticleFilterService {
       if (query) {
         const haystack = [
           article.title,
-          article.description,
-          parseSourceDomain(article.link),
-          ...ratings.map(
-            (r) => `${r.ticker ?? ''} ${r.name ?? ''} ${r.explanation}`,
-          ),
+          article.body,
+          article.publisher ?? '',
+          ...ratings.map((r) => `${r.ticker} ${r.name ?? ''} ${r.explanation}`),
         ]
           .join(' ')
           .toLowerCase();

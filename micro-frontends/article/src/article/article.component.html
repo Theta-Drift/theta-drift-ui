@@ -5,9 +5,9 @@
     <div class="state" role="status">Loading…</div>
   } @else if (store.article(); as item) {
     <div class="meta kicker">
-      <span>{{ item.pubDate | date: 'HH:mm' }} · {{ item.pubDate | date: 'd MMM y' }}</span>
-      @if (item.link | sourceDomain; as domain) {
-        <span>{{ domain }}</span>
+      <span>{{ item.publishedAt | date: 'HH:mm' }} · {{ item.publishedAt | date: 'd MMM y' }}</span>
+      @if (item.publisher) {
+        <span>{{ item.publisher }}</span>
       }
       <span>
         {{ item.ratings.length }}
@@ -19,9 +19,9 @@
 
     <section class="summary" aria-labelledby="article-summary-heading">
       <h2 id="article-summary-heading" class="summary-kicker">Summary</h2>
-      <p>{{ item.description }}</p>
-      @if (item.link) {
-        <a [href]="item.link" target="_blank" rel="noopener noreferrer">
+      <p>{{ item.body }}</p>
+      @if (item.originalUrl) {
+        <a [href]="item.originalUrl" target="_blank" rel="noopener noreferrer">
           Read the original
         </a>
       }
@@ -32,7 +32,7 @@
       <span class="kicker">graded impact · not a price forecast</span>
     </div>
 
-    @for (rating of item.ratings; track rating.identifier) {
+    @for (rating of item.ratings; track rating.ticker) {
       <div class="impact">
         <lib-rating-card [rating]="rating" />
         <p>{{ rating.explanation }}</p>

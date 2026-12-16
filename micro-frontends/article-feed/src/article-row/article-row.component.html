@@ -2,8 +2,8 @@
 
 <article class="row">
   <div class="time">
-    <div class="clock">{{ item.pubDate | date: 'HH:mm' }}</div>
-    <div class="ago">{{ item.pubDate | relativeTime }}</div>
+    <div class="clock">{{ item.publishedAt | date: 'HH:mm' }}</div>
+    <div class="ago">{{ item.publishedAt | relativeTime }}</div>
   </div>
 
   <div class="main">
@@ -11,12 +11,12 @@
       {{ item.title }}
     </a>
 
-    @if (item.link | sourceDomain; as domain) {
-      <div class="outlet">{{ domain }}</div>
+    @if (item.publisher) {
+      <div class="outlet">{{ item.publisher }}</div>
     }
 
     <div class="why">
-      @for (rating of item.ratings; track rating.identifier) {
+      @for (rating of item.ratings; track rating.ticker) {
         <div class="why-row">
           <span class="why-ticker" [class.negative]="rating.score < 0">
             {{ rating.ticker }}
@@ -28,7 +28,7 @@
   </div>
 
   <div class="cards">
-    @for (rating of item.ratings; track rating.identifier) {
+    @for (rating of item.ratings; track rating.ticker) {
       <lib-rating-card [rating]="rating" />
     }
   </div>
