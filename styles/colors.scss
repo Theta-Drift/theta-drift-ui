@@ -1,0 +1,18 @@
+// Backgrounds, borders & text
+$background: #0e1114;
+$input-background: #101418;
+$elevated-background: #171b20;
+$text: #e9edf2;
+$muted-text: color-mix(in srgb, $text 62%, transparent);
+$divider: color-mix(in srgb, $text 15%, transparent);
+
+// Brand accents
+$accent-100: #eef6ff;
+$accent-300: #b5d9fd;
+$accent-400: #94bce3;
+$accent-500: #749dc4;
+$accent-700: #416180;
+
+// Trends
+$trend-positive: #3fbf7f;
+$trend-negative: #ef4a52;

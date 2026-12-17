@@ -1,16 +1,18 @@
+@use 'colors' as *;
+
 :host {
   display: block;
 }
 
 .card {
-  --rating-accent: var(--color-pos);
+  --rating-accent: #{$trend-positive};
 
   width: 236px;
-  border: 1px solid var(--color-divider);
+  border: 1px solid $divider;
   border-left: 2px solid transparent;
 
   &.negative {
-    --rating-accent: var(--color-neg);
+    --rating-accent: #{$trend-negative};
   }
 
   &.highlighted {
@@ -38,7 +40,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 12px;
-  color: var(--color-muted);
+  color: $muted-text;
 }
 
 .body {
@@ -68,7 +70,7 @@
 
 .bar {
   width: 4px;
-  background: color-mix(in srgb, #e9edf2 16%, transparent);
+  background: color-mix(in srgb, $text 16%, transparent);
 
   &.on {
     background: var(--rating-accent);
@@ -84,7 +86,7 @@
 .label {
   font-size: 11.5px;
   line-height: 1;
-  color: var(--color-muted);
+  color: $muted-text;
 }
 
 .word {
@@ -115,10 +117,10 @@
 .tick {
   width: 4px;
   height: 9px;
-  background: color-mix(in srgb, #e7eaed 13%, transparent);
+  background: color-mix(in srgb, $text 13%, transparent);
 
   &.on {
-    background: color-mix(in srgb, #94bce3 78%, transparent);
+    background: color-mix(in srgb, $accent-400 78%, transparent);
   }
 }
 
@@ -126,5 +128,5 @@
   font-variant-numeric: tabular-nums;
   font-size: 11.5px;
   line-height: 1;
-  color: var(--color-muted);
+  color: $muted-text;
 }

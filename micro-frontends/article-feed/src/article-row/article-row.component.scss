@@ -1,3 +1,5 @@
+@use 'colors' as *;
+
 :host {
   display: block;
 }
@@ -7,7 +9,7 @@
   gap: 20px;
   flex-wrap: wrap;
   padding: 18px 2px;
-  border-bottom: 1px solid var(--color-divider);
+  border-bottom: 1px solid $divider;
 }
 
 .time {
@@ -20,13 +22,13 @@
 .clock {
   font-size: 13px;
   letter-spacing: 0.03em;
-  color: color-mix(in srgb, var(--color-text) 82%, transparent);
+  color: color-mix(in srgb, $text 82%, transparent);
 }
 
 .ago {
   margin-top: 2px;
   font-size: 12px;
-  color: color-mix(in srgb, var(--color-text) 58%, transparent);
+  color: color-mix(in srgb, $text 58%, transparent);
 }
 
 .main {
@@ -42,11 +44,11 @@
   font-weight: 600;
   line-height: 1.34;
   letter-spacing: -0.005em;
-  color: var(--color-text);
+  color: $text;
   text-wrap: pretty;
 
   &:hover {
-    color: var(--color-accent-300);
+    color: $accent-300;
     text-decoration: none;
   }
 }
@@ -54,7 +56,7 @@
 .outlet {
   font-size: 12px;
   letter-spacing: 0.02em;
-  color: var(--color-muted);
+  color: $muted-text;
 }
 
 .why {
@@ -62,7 +64,7 @@
   flex-direction: column;
   gap: 5px;
   padding-left: 11px;
-  border-left: 1px solid var(--color-divider);
+  border-left: 1px solid $divider;
 }
 
 .why-row {
@@ -79,15 +81,15 @@
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.07em;
-  color: var(--color-pos);
+  color: $trend-positive;
 
   &.negative {
-    color: var(--color-neg);
+    color: $trend-negative;
   }
 }
 
 .why-text {
-  color: color-mix(in srgb, var(--color-text) 68%, transparent);
+  color: color-mix(in srgb, $text 68%, transparent);
   text-wrap: pretty;
 }
 

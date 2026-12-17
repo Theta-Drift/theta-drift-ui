@@ -1,3 +1,5 @@
+@use 'colors' as *;
+
 :host {
   display: inline-flex;
   flex: none;
@@ -5,4 +7,13 @@
 
 svg {
   display: block;
+}
+
+circle,
+path {
+  stroke: $accent-400;
+}
+
+.crossbar {
+  stroke: $text;
 }

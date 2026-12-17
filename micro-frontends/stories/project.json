@@ -38,6 +38,7 @@
     "test": {
       "executor": "@angular/build:unit-test",
       "options": {
+        "buildTarget": "stories:esbuild:development",
         "watch": false
       }
     },

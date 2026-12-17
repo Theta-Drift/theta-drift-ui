@@ -1,3 +1,5 @@
+@use 'colors' as *;
+
 .topbar {
   position: sticky;
   top: 0;
@@ -7,15 +9,15 @@
   justify-content: space-between;
   gap: 24px;
   padding: 14px 22px;
-  background: var(--color-bg);
-  border-bottom: 1px solid var(--color-divider);
+  background: $background;
+  border-bottom: 1px solid $divider;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 13px;
-  color: var(--color-text);
+  color: $text;
 
   &:hover {
     text-decoration: none;
@@ -32,7 +34,7 @@
 .tagline {
   margin-top: 2px;
   font-size: 13px;
-  color: var(--color-muted);
+  color: $muted-text;
 }
 
 .nav-links {
@@ -43,19 +45,19 @@
   a {
     padding: 6px 12px;
     border: 1px solid transparent;
-    color: var(--color-muted);
+    color: $muted-text;
     font-size: 13px;
     font-weight: 500;
 
     &:hover {
-      color: var(--color-text);
+      color: $text;
       text-decoration: none;
     }
 
     &.active {
-      color: var(--color-text);
-      border-color: var(--color-divider);
-      background: var(--color-surface);
+      color: $text;
+      border-color: $divider;
+      background: $elevated-background;
     }
   }
 }

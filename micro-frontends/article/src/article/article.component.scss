@@ -1,13 +1,15 @@
+@use 'colors' as *;
+
 .back {
   display: inline-block;
   margin-bottom: 18px;
   font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-text) 68%, transparent);
+  color: color-mix(in srgb, $text 68%, transparent);
 
   &:hover {
-    color: var(--color-accent-300);
+    color: $accent-300;
     text-decoration: none;
   }
 }
@@ -15,7 +17,7 @@
 .state {
   padding: 56px 0;
   text-align: center;
-  color: var(--color-muted);
+  color: $muted-text;
 }
 
 .meta {
@@ -41,13 +43,13 @@ h1 {
   gap: 9px;
   margin-bottom: 26px;
   padding: 18px 20px;
-  border: 1px solid var(--color-divider);
+  border: 1px solid $divider;
 
   p {
     margin: 0;
     font-size: 14.5px;
     line-height: 1.65;
-    color: color-mix(in srgb, var(--color-text) 84%, transparent);
+    color: color-mix(in srgb, $text 84%, transparent);
     text-wrap: pretty;
   }
 
@@ -62,7 +64,7 @@ h1 {
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--color-accent-400);
+  color: $accent-400;
 }
 
 .impact-head {
@@ -72,7 +74,7 @@ h1 {
   gap: 12px;
   max-width: 1000px;
   padding-bottom: 9px;
-  border-bottom: 1px solid var(--color-divider);
+  border-bottom: 1px solid $divider;
 
   h2 {
     margin: 0;
@@ -88,7 +90,7 @@ h1 {
   flex-wrap: wrap;
   max-width: 1000px;
   padding: 17px 0;
-  border-bottom: 1px solid var(--color-divider);
+  border-bottom: 1px solid $divider;
 
   p {
     flex: 1 1 400px;
@@ -96,7 +98,7 @@ h1 {
     margin: 0;
     font-size: 14.5px;
     line-height: 1.62;
-    color: color-mix(in srgb, var(--color-text) 88%, transparent);
+    color: color-mix(in srgb, $text 88%, transparent);
     text-wrap: pretty;
   }
 }
