@@ -6,8 +6,10 @@
   [class.highlighted]="highlighted()"
 >
   <div class="head">
-    <span class="ticker">{{ r.ticker }}</span>
-    <span class="name">{{ r.name }}</span>
+    <span class="name">{{ r.name || r.ticker }}</span>
+    @if (r.name) {
+      <span class="ticker">{{ r.ticker }}</span>
+    }
   </div>
 
   <div class="body">

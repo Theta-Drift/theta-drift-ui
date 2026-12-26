@@ -29,17 +29,18 @@
   padding: 9px 10px 0;
 }
 
-.ticker {
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-}
-
 .name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ticker {
+  flex: none;
   font-size: 12px;
+  letter-spacing: 0.03em;
   color: $muted-text;
 }
 
