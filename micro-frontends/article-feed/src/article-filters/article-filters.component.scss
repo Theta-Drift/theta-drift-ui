@@ -75,17 +75,26 @@
   cursor: pointer;
 }
 
-.ticker-list {
+.ticker-menu {
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
   z-index: 50;
   margin-top: 4px;
-  max-height: 300px;
-  overflow: auto;
   background: $elevated-background;
   border: 1px solid $divider;
+
+  .input {
+    width: 100%;
+    box-sizing: border-box;
+    border-width: 0 0 1px;
+  }
+}
+
+.ticker-list {
+  max-height: 300px;
+  overflow: auto;
 
   button {
     display: flex;
@@ -99,6 +108,7 @@
     color: $text;
     font-size: 13px;
     font-weight: 600;
+    text-align: left;
     cursor: pointer;
 
     &:hover {
@@ -107,7 +117,13 @@
   }
 }
 
+.ticker-empty {
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
 .box {
+  flex: none;
   width: 11px;
   height: 11px;
   border: 1px solid $divider;

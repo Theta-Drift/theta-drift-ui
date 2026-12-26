@@ -1,4 +1,4 @@
-import type { SentimentDirection } from '@theta-drift-ui/models';
+import type { SentimentDirection, Ticker } from '@theta-drift-ui/models';
 
 export interface ArticleFeedState {
   readonly loading: boolean;
@@ -7,6 +7,7 @@ export interface ArticleFeedState {
   readonly searchQuery: string;
   readonly direction: SentimentDirection;
   readonly minConfidence: number;
+  readonly availableTickers: readonly Ticker[];
   readonly selectedTickers: readonly string[];
 }
 
@@ -17,5 +18,6 @@ export const initialArticleFeedState: ArticleFeedState = {
   searchQuery: '',
   direction: 'all',
   minConfidence: 0,
+  availableTickers: [],
   selectedTickers: [],
 };

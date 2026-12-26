@@ -3,10 +3,10 @@ import type { Asset } from '@theta-drift-ui/models';
 
 const BAR_HEIGHTS = [4, 7, 10, 13, 16] as const;
 const TIERS = [
-  [80, 'Severe'],
-  [60, 'Strong'],
-  [40, 'Moderate'],
-  [20, 'Slight'],
+  [80, 'Extremely'],
+  [60, 'Strongly'],
+  [40, 'Moderately'],
+  [20, 'Slightly'],
 ] as const;
 
 @Component({
@@ -38,7 +38,7 @@ export class RatingCard {
   protected readonly sentimentLabel = computed(() => {
     const { score } = this.rating();
     const tier =
-      TIERS.find(([min]) => Math.abs(score) >= min)?.[1] ?? 'Marginal';
+      TIERS.find(([min]) => Math.abs(score) >= min)?.[1] ?? 'Marginally';
     return `${tier} ${score >= 0 ? 'positive' : 'negative'}`;
   });
 }

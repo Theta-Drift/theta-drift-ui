@@ -56,27 +56,40 @@
     </button>
 
     @if (tickerMenuOpen()) {
-      <div
-        class="ticker-list"
-        role="listbox"
-        aria-multiselectable="true"
-        aria-labelledby="ticker-filter-label"
-      >
-        @for (ticker of availableTickers(); track ticker) {
-          <button
-            type="button"
-            role="option"
-            [attr.aria-selected]="selectedTickers().includes(ticker)"
-            (click)="tickerToggle.emit(ticker)"
-          >
-            <span
-              class="box"
-              [class.checked]="selectedTickers().includes(ticker)"
-              aria-hidden="true"
-            ></span>
-            {{ ticker }}
-          </button>
-        }
+      <div class="ticker-menu">
+        <input
+          type="search"
+          class="input"
+          placeholder="name or ticker…"
+          aria-label="Search tickers"
+          [value]="tickerSearch()"
+          (input)="onTickerSearchInput($event)"
+        />
+        <div
+          class="ticker-list"
+          role="listbox"
+          aria-multiselectable="true"
+          aria-labelledby="ticker-filter-label"
+        >
+          @for (option of tickerOptions(); track option.ticker) {
+            <button
+              type="button"
+              role="option"
+              [title]="option.ticker"
+              [attr.aria-selected]="selectedTickers().includes(option.ticker)"
+              (click)="tickerToggle.emit(option.ticker)"
+            >
+              <span
+                class="box"
+                [class.checked]="selectedTickers().includes(option.ticker)"
+                aria-hidden="true"
+              ></span>
+              {{ option.name ?? option.ticker }}
+            </button>
+          } @empty {
+            <div class="ticker-empty">No matches</div>
+          }
+        </div>
       </div>
     }
   </div>

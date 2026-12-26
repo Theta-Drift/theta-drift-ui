@@ -9,13 +9,6 @@ export type FilterCriteria = Pick<
 
 @Service()
 export class ArticleFilterService {
-  extractTickers(articles: readonly Article[]): string[] {
-    const tickers = articles.flatMap((article) =>
-      article.ratings.map((rating) => rating.ticker),
-    );
-    return [...new Set(tickers)].sort();
-  }
-
   filterArticles(
     articles: readonly Article[],
     filters: FilterCriteria,
