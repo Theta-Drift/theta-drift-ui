@@ -11,7 +11,7 @@ export const appRoutes: Route[] = [
     path: 'articles',
     pathMatch: 'full',
     loadChildren: () =>
-      loadRemoteModule('article-feed', './Routes').then((m) => m.appRoutes),
+      loadRemoteModule('feed', './Routes').then((m) => m.appRoutes),
   },
   {
     path: 'articles/:id',
@@ -20,7 +20,8 @@ export const appRoutes: Route[] = [
   },
   {
     path: 'stories',
+    pathMatch: 'full',
     loadChildren: () =>
-      loadRemoteModule('stories', './Routes').then((m) => m.appRoutes),
+      loadRemoteModule('feed', './Routes').then((m) => m.appRoutes),
   },
 ];

@@ -15,8 +15,9 @@ description: Architecture, state management, HTTP client, library organization, 
 
 ## Store (`src/store/`)
 
-- Use one state file (`<mfe>.state.ts`) with a single `<Name>State` interface and `initial<Name>State`, and one store file (`<mfe>.store.ts`) with a single `@ngrx/signals` `signalStore`. Do not split state into multiple interfaces/files or extract one-off `signalStoreFeature` files unless shared across stores.
-- Use `rxMethod` with `tapResponse` (`@ngrx/operators`) for async operations.
+- Use one state file (`<mfe>.state.ts`) with a single `<Name>State` interface and `initial<Name>State`, and one store file (`<mfe>.store.ts`) with a single `@ngrx/signals` `signalStore` keeping state, `withComputed`, and synchronous `withMethods` updaters inside the store. Do not split state into multiple interfaces/files.
+- Extract async `rxMethod` pipelines out of `<mfe>.store.ts` into `<mfe>.methods.ts` (`with<Name>Methods`) as a `signalStoreFeature` using `tapResponse` (`@ngrx/operators`).
+- In `<mfe>.store.ts`, pass the explicit state generic to `withState<NameState>(initial<Name>State)` and place `with<Name>Methods()` before `withComputed(...)` and `withMethods(...)` so TypeScript resolves feature types cleanly.
 - Move non-trivial derivation, filtering, or transformation logic out of `.store.ts` into a `@Service()` (`<name>.service.ts`) inside `src/store/`, and inject it into the store.
 
 ## HTTP clients (`src/client/`)

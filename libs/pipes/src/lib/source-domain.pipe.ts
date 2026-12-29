@@ -1,9 +1,14 @@
 import { Pipe, type PipeTransform } from '@angular/core';
-import { parseSourceDomain } from '@theta-drift-ui/helpers';
 
 @Pipe({ name: 'sourceDomain' })
 export class SourceDomainPipe implements PipeTransform {
   transform(url: string | null): string {
-    return parseSourceDomain(url);
+    if (!url) return '';
+
+    try {
+      return new URL(url).hostname.replace(/^www\./, '');
+    } catch {
+      return '';
+    }
   }
 }

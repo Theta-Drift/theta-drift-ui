@@ -1,0 +1,16 @@
+import { DatePipe } from '@angular/common';
+import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import type { Article } from '@theta-drift-ui/models';
+import { RelativeTimePipe } from '@theta-drift-ui/pipes';
+import { RatingCard } from '@theta-drift-ui/rating-card';
+
+@Component({
+  selector: 'app-feed-row',
+  imports: [DatePipe, RouterLink, RelativeTimePipe, RatingCard],
+  templateUrl: './feed-row.component.html',
+  styleUrl: './feed-row.component.scss',
+})
+export class FeedRow {
+  readonly article = input.required<Article>();
+}
