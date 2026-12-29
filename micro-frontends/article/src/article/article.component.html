@@ -17,15 +17,16 @@
 
     <h1>{{ item.title }}</h1>
 
-    <section class="summary" aria-labelledby="article-summary-heading">
-      <h2 id="article-summary-heading" class="summary-kicker">Summary</h2>
-      <p>{{ item.body }}</p>
-      @if (item.originalUrl) {
-        <a [href]="item.originalUrl" target="_blank" rel="noopener noreferrer">
-          Read the original
-        </a>
-      }
-    </section>
+    @if (item.originalUrl) {
+      <a
+        class="original"
+        [href]="item.originalUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Read the original
+      </a>
+    }
 
     <div class="impact-head">
       <h2>Expected impact</h2>

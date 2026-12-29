@@ -29,7 +29,6 @@ export class FeedFilterService {
       if (query) {
         const haystack = [
           article.title,
-          article.body,
           article.publisher ?? '',
           ...ratings.map((r) => `${r.ticker} ${r.name ?? ''} ${r.explanation}`),
         ]

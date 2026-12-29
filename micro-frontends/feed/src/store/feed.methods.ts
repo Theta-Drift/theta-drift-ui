@@ -6,10 +6,15 @@ import {
   type,
   withMethods,
 } from '@ngrx/signals';
-import { type EntityState, setAllEntities } from '@ngrx/signals/entities';
+import {
+  type EntityState,
+  prependEntity,
+  removeEntity,
+  setAllEntities,
+} from '@ngrx/signals/entities';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import type { Article } from '@theta-drift-ui/models';
-import { pipe, switchMap } from 'rxjs';
+import { pipe, repeat, retry, switchMap, tap } from 'rxjs';
 import { FeedClient } from '../client/feed.client';
 import type { FeedState } from './feed.state';
 
@@ -50,6 +55,32 @@ export function withFeedMethods() {
               }),
             ),
           ),
+        ),
+      ),
+    })),
+    withMethods((store, client = inject(FeedClient)) => ({
+      connectArticles: rxMethod<void>(
+        pipe(
+          switchMap(() => {
+            patchState(store, { loading: true, error: null });
+            return client.streamArticles(() => store.loadArticles()).pipe(
+              tap({
+                next: (article) =>
+                  patchState(
+                    store,
+                    removeEntity(article.id),
+                    prependEntity(article),
+                  ),
+                error: () =>
+                  patchState(store, {
+                    loading: false,
+                    error: store.loaded() ? null : 'Could not load articles.',
+                  }),
+              }),
+              repeat({ delay: 3_000 }), // server closed the connection
+              retry({ delay: 3_000 }), // connection broke
+            );
+          }),
         ),
       ),
     })),

@@ -19,7 +19,7 @@ export default withNativeFederation({
     includeSecondaries: { keepAll: true },
   }),
 
-  skip: ['rxjs/ajax', 'rxjs/fetch', 'rxjs/testing', 'rxjs/webSocket'],
+  skip: ['rxjs/ajax', 'rxjs/fetch', 'rxjs/testing'],
 
   features: {
     denseChunking: true,

@@ -62,7 +62,7 @@ export const FeedStore = signalStore(
     ensureLoaded: () => {
       if (store.loaded() || store.loading()) return;
 
-      store.loadArticles();
+      store.connectArticles();
       store.loadTickers();
     },
   })),

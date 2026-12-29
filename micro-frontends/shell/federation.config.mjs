@@ -15,7 +15,6 @@ export default withNativeFederation({
     'rxjs/ajax',
     'rxjs/fetch',
     'rxjs/testing',
-    'rxjs/webSocket',
   ],
 
   // Please read our docs about configuring native federation:
